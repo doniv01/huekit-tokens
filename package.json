@@ -1,6 +1,6 @@
 {
   "name": "@huekit/tokens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn brand colors into a complete, sRGB-gamut-safe design token set. Scales, readable foregrounds, CSS custom properties. The data spine of huekit.",
   "keywords": [
     "oklch", "design-tokens", "tokens", "css-variables", "custom-properties",

@@ -87,7 +87,7 @@ describe("raw token model", () => {
     expect(Object.keys(set.colors.brand.stops)).toHaveLength(11);
   });
 
-  it("each stop carries value, oklch, foreground and contrast", () => {
+  it("each stop carries value, oklch, foreground, contrast and gamut state", () => {
     const set = tokens({ brand: "#3b82f6" }, { raw: true });
     const s = set.colors.brand.stops["500"];
     expect(s.stop).toBe("500");
@@ -95,6 +95,7 @@ describe("raw token model", () => {
     expect(s.oklch).toHaveProperty("l");
     expect(["#000000", "#ffffff"]).toContain(s.foreground);
     expect(s.contrast).toBeGreaterThan(1);
+    expect(s.inGamut).toBe(true);
   });
 
   it("normalizes the base color to OKLCH", () => {
@@ -113,7 +114,10 @@ describe("raw token model", () => {
 
     stops.forEach((s) => expect(s.oklch.h).toBe(h));
     expect(stops.map((s) => s.oklch.c)).toEqual(expectedChroma);
-    stops.forEach((s) => expect(isInSrgbGamut(s.oklch)).toBe(true));
+    stops.forEach((s) => {
+      expect(s.inGamut).toBe(true);
+      expect(isInSrgbGamut(s.oklch)).toBe(true);
+    });
     stops
       .filter((s) => s.oklch.c < set.colors.brand.base.c)
       .forEach((s) =>
@@ -178,6 +182,18 @@ describe("options", () => {
     expect(set.colors.color.stops.mid.oklch.c).toBe(0.00009);
   });
 
+  it("can keep the input chroma for wider-gamut output", () => {
+    const set = tokens(
+      { brand: "#3b82f6" },
+      { raw: true, precision: 3, chromaFit: "keep" }
+    );
+    const stops = Object.values(set.colors.brand.stops);
+
+    stops.forEach((stop) => expect(stop.oklch.c).toBe(0.188));
+    expect(set.colors.brand.stops["50"].inGamut).toBe(false);
+    expect(set.colors.brand.stops["500"].inGamut).toBe(true);
+  });
+
   it("applies a prefix to CSS variables", () => {
     const css = tokens({ brand: "#3b82f6" }, { prefix: "hk-" });
     expect(css).toContain("--hk-brand-500:");
@@ -232,6 +248,9 @@ describe("options", () => {
     expect(() =>
       tokens("#3b82f6", { prefix: 1 } as unknown as TokensOptions)
     ).toThrow(/prefix must be a string/);
+    expect(() =>
+      tokens("#3b82f6", { chromaFit: "clip" } as unknown as TokensOptions)
+    ).toThrow(/chromaFit must be 'fit' or 'keep'/);
   });
 
   it("snapshots custom stop getters exactly once", () => {

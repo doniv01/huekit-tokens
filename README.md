@@ -62,6 +62,7 @@ tokens({ brand: '#3b82f6', danger: '#ef4444' })     // → --brand-* and --dange
 | `stops` | `Record<string, number>` | 11-stop ramp | Custom stop → lightness map |
 | `prefix` | `string` | `''` | Prefix for CSS variables, e.g. `'hk-'` → `--hk-brand-500` |
 | `foregrounds` | `boolean` | `true` | Emit a `-fg` variable per stop |
+| `chromaFit` | `'fit' \| 'keep'` | `'fit'` | Fit chroma to sRGB per stop, or preserve the input chroma |
 
 `precision` must be an integer from 0 to 12. Custom stop lightness values must be finite and are clamped to the `0…1` range. `prefix` and `foregrounds` affect CSS output only.
 
@@ -95,7 +96,8 @@ With `{ raw: true, precision: 3 }` you get a structure designed to be built on:
           value: 'oklch(0.602 0.188 259.815)',
           oklch: { l: 0.602, c: 0.188, h: 259.815 },
           foreground: '#000000',
-          contrast: 5.24
+          contrast: 5.24,
+          inGamut: true
         },
         // … 10 more stops
       }
@@ -121,6 +123,8 @@ For `#3b82f6` at precision 3, the middle of the scale keeps the source chroma wh
 | 950 | `0.188` | `0.103` |
 
 This avoids browser-dependent clipping at the ends of the ramp. Contrast is calculated from the exact emitted, continuous linear-sRGB color.
+
+Set `chromaFit: 'keep'` when you intentionally want wider-gamut output. In that mode every stop preserves the rounded input chroma, and each stop's `inGamut` flag tells you whether that emitted value still fits sRGB. Foreground contrast uses the sRGB-clamped representation for out-of-gamut stops.
 
 ## Readable foregrounds, automatically
 

@@ -15,6 +15,9 @@ export interface OklchColor {
 
 export type ColorInput = string | OklchColor;
 
+/** How generated chroma is handled at each lightness stop. */
+export type ChromaFit = "fit" | "keep";
+
 /** A single generated stop within a color scale. */
 export interface TokenStop {
   /** The stop key, e.g. '500' */
@@ -27,6 +30,8 @@ export interface TokenStop {
   foreground: "#000000" | "#ffffff";
   /** WCAG contrast ratio between value and foreground */
   contrast: number;
+  /** Whether the emitted OKLCH value is inside the sRGB gamut (added in v1.1). */
+  inGamut?: boolean;
 }
 
 /** The full token model for one named color. */
@@ -55,6 +60,8 @@ export interface TokensOptions {
   prefix?: string;
   /** Emit a foreground variable per stop (default: true) */
   foregrounds?: boolean;
+  /** Fit chroma to sRGB per stop (default) or keep the input chroma. */
+  chromaFit?: ChromaFit;
 }
 
 export type ToCssOptions = Pick<TokensOptions, "prefix" | "foregrounds">;
@@ -124,7 +131,7 @@ export function tokens(
   const colors = recordFromEntries(
     Object.entries(named).map(([name, color]) => [
       name,
-      buildScale(name, color, stops, precision),
+      buildScale(name, color, stops, precision, options.chromaFit ?? "fit"),
     ] as const)
   );
 
@@ -168,7 +175,8 @@ function buildScale(
   name: string,
   input: ColorInput,
   stops: Readonly<Record<string, number>>,
-  precision: number
+  precision: number,
+  chromaFit: ChromaFit
 ): TokenScale {
   const base = toOklch(input);
   const requestedC = round(base.c, precision);
@@ -179,8 +187,11 @@ function buildScale(
   const entries: Array<[string, TokenStop]> = [];
   for (const [stop, lightness] of Object.entries(stops)) {
     const l = round(clamp(lightness, 0, 1), precision);
-    const c = fitChromaToSrgb(l, requestedC, h, precision);
+    const c = chromaFit === "fit"
+      ? fitChromaToSrgb(l, requestedC, h, precision)
+      : requestedC;
     const oklch: OklchColor = { l, c, h };
+    const inGamut = isInSrgbGamut(oklch);
     const value = `oklch(${l} ${c} ${h})`;
     const rgb = oklchToLinearSrgb(oklch).map((channel) =>
       clamp(channel, 0, 1)
@@ -197,6 +208,7 @@ function buildScale(
         oklch,
         foreground: useBlack ? "#000000" : "#ffffff",
         contrast: round(useBlack ? onBlack : onWhite, 2),
+        inGamut,
       },
     ]);
   }
@@ -381,6 +393,13 @@ function validateOptions(options: TokensOptions): void {
   }
   if (options.prefix !== undefined && typeof options.prefix !== "string") {
     throw new Error("tokens(): prefix must be a string.");
+  }
+  if (
+    options.chromaFit !== undefined &&
+    options.chromaFit !== "fit" &&
+    options.chromaFit !== "keep"
+  ) {
+    throw new Error("tokens(): chromaFit must be 'fit' or 'keep'.");
   }
 
   const precision = options.precision ?? 4;
