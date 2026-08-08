@@ -1,0 +1,35 @@
+{
+  "name": "@huekit/tokens",
+  "version": "1.0.0",
+  "description": "Turn brand colors into a complete, sRGB-gamut-safe design token set. Scales, readable foregrounds, CSS custom properties. The data spine of huekit.",
+  "keywords": [
+    "oklch", "design-tokens", "tokens", "css-variables", "custom-properties",
+    "color", "css", "design-system", "palette", "a11y", "theming", "gamut", "huekit"
+  ],
+  "author": { "name": "Vinod Rajpurohit", "url": "https://github.com/doniv01" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/doniv01/huekit-tokens.git" },
+  "homepage": "https://github.com/doniv01/huekit-tokens#readme",
+  "bugs": { "url": "https://github.com/doniv01/huekit-tokens/issues" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "typecheck": "tsc --noEmit --strict --target ES2020 --module NodeNext --moduleResolution NodeNext --skipLibCheck src/index.test.ts",
+    "test": "npm run typecheck && vitest run",
+    "verify": "npm run build && npm test",
+    "prepack": "npm run verify"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.7"
+  },
+  "engines": { "node": ">=18" },
+  "sideEffects": false
+}

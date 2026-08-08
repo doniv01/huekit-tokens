@@ -1,0 +1,48 @@
+<svg width="1280" height="320" viewBox="0 0 1280 320" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif">
+  <rect width="1280" height="320" fill="#fafaf8" rx="16"/>
+  <text x="64" y="82" font-size="14" fill="#9a9a90" font-weight="500" letter-spacing="0.12em">HUEKIT</text>
+  <text x="64" y="134" font-size="44" fill="#1a1a1a" font-weight="500" letter-spacing="-0.02em">@huekit/tokens</text>
+  <text x="64" y="168" font-size="18" fill="#6b6b62" font-weight="400">Brand colors in, a complete design token set out.</text>
+  <text x="64" y="192" font-size="18" fill="#6b6b62" font-weight="400">Scales, readable foregrounds, CSS variables. Framework neutral.</text>
+  <text x="64" y="242" font-family="'SF Mono', ui-monospace, monospace" font-size="14" fill="#8a8a82">$ npm install @huekit/tokens</text>
+
+  <!-- input -->
+  <text x="64" y="286" font-family="'SF Mono', ui-monospace, monospace" font-size="12" fill="#9a9a90">tokens({ brand: '#3b82f6', danger: '#ef4444' })</text>
+
+  <!-- brand row -->
+  <text x="700" y="76" font-size="11" fill="#9a9a90" font-weight="500" letter-spacing="0.06em">BRAND</text>
+  <g>
+    <rect x="700" y="86" width="76" height="52" rx="7" fill="#eff6ff"/>
+    <text x="738" y="117" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">50</text>
+    <rect x="782" y="86" width="76" height="52" rx="7" fill="#bfdbfe"/>
+    <text x="820" y="117" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">200</text>
+    <rect x="864" y="86" width="76" height="52" rx="7" fill="#60a5fa"/>
+    <text x="902" y="117" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">400</text>
+    <rect x="946" y="86" width="76" height="52" rx="7" fill="#3b82f6"/>
+    <text x="984" y="117" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">500</text>
+    <rect x="1028" y="86" width="76" height="52" rx="7" fill="#1d4ed8"/>
+    <text x="1066" y="117" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">700</text>
+    <rect x="1110" y="86" width="76" height="52" rx="7" fill="#1e3a8a"/>
+    <text x="1148" y="117" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">900</text>
+  </g>
+
+  <!-- danger row -->
+  <text x="700" y="172" font-size="11" fill="#9a9a90" font-weight="500" letter-spacing="0.06em">DANGER</text>
+  <g>
+    <rect x="700" y="182" width="76" height="52" rx="7" fill="#fef2f2"/>
+    <text x="738" y="213" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">50</text>
+    <rect x="782" y="182" width="76" height="52" rx="7" fill="#fecaca"/>
+    <text x="820" y="213" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">200</text>
+    <rect x="864" y="182" width="76" height="52" rx="7" fill="#f87171"/>
+    <text x="902" y="213" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">400</text>
+    <rect x="946" y="182" width="76" height="52" rx="7" fill="#ef4444"/>
+    <text x="984" y="213" text-anchor="middle" font-size="11" fill="#000000" font-weight="600">500</text>
+    <rect x="1028" y="182" width="76" height="52" rx="7" fill="#b91c1c"/>
+    <text x="1066" y="213" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">700</text>
+    <rect x="1110" y="182" width="76" height="52" rx="7" fill="#7f1d1d"/>
+    <text x="1148" y="213" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">900</text>
+  </g>
+
+  <text x="700" y="272" font-size="11" fill="#3b6d11" font-weight="500">every stop ships a readable foreground. all pass WCAG AA.</text>
+  <text x="700" y="292" font-size="11" fill="#9a9a90" font-family="'SF Mono', ui-monospace, monospace">--brand-500 · --brand-500-fg</text>
+</svg>
